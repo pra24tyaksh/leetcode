@@ -1,0 +1,21 @@
+class Solution {
+public:
+    bool backspaceCompare(string s, string t) {
+        string st1,st2;
+        for(char ch:s){
+            if(ch!='#'){
+                st1.push_back(ch);
+            }else if(!st1.empty()){
+                st1.pop_back();
+            }
+        }
+        for(char ch:t){
+            if(ch!='#'){
+                st2.push_back(ch);
+            }else if(!st2.empty()){
+                st2.pop_back();
+            }
+        }
+        return st1==st2;
+    }
+};
